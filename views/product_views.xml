@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_product_template_kanban_price_tax"
+        model="ir.ui.view">
+        <field name="name">product.template.kanban.price.tax.inherit</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id"
+            ref="product.product_template_kanban_view"/>
+        <field name="arch"
+            type="xml">
+            <field name="currency_id"
+                position="after">
+                <field name="price_with_tax"/>
+            </field>
+            <xpath expr="//main/span"
+                position="replace">
+                <span>Precio: <field name="price_with_tax"
+                    widget="monetary"
+                    options="{'currency_field': 'currency_id', 'field_digits': True}"/>
+                </span>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_product_product_kanban_price_tax"
+        model="ir.ui.view">
+        <field name="name">product.product.kanban.price.tax.inherit</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id"
+            ref="product.product_kanban_view"/>
+        <field name="arch"
+            type="xml">
+            <field name="activity_state"
+                position="after">
+                <field name="currency_id"/>
+                <field name="price_with_tax"/>
+            </field>
+            <xpath expr="//main/span[2]"
+                position="replace">
+                <span>Precio: <field name="price_with_tax"
+                    widget="monetary"
+                    options="{'currency_field': 'currency_id', 'field_digits': True}"/>
+                </span>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_product_template_tree_price_tax"
+        model="ir.ui.view">
+        <field name="name">product.template.tree.price.tax.inherit</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id"
+            ref="product.product_template_tree_view"/>
+        <field name="arch"
+            type="xml">
+            <field name="list_price"
+                position="after">
+                <field name="price_with_tax"
+                    string="Precio con Impuestos"
+                    widget="monetary"
+                    options="{'currency_field': 'currency_id', 'field_digits': True}"
+                    optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_product_product_tree_price_tax"
+        model="ir.ui.view">
+        <field name="name">product.product.tree.price.tax.inherit</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id"
+            ref="stock.view_stock_product_tree"/>
+        <field name="arch"
+            type="xml">
+            <field name="lst_price"
+                position="after">
+                <field name="price_with_tax"
+                    string="Precio con Impuestos"
+                    widget="monetary"
+                    options="{'currency_field': 'currency_id', 'field_digits': True}"
+                    optional="show"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

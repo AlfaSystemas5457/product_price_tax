@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Precio con Impuestos en Inventario</title>
+</head>
+<body>
+    <h1>Precio con Impuestos en Inventario</h1>
+    <p>Módulo para Odoo 19.0 que muestra el precio con impuestos incluidos en las vistas kanban y listado de productos del módulo de inventario.</p>
+
+    <h2>Funcionalidad</h2>
+    <ul>
+        <li>Agrega el campo calculado <code>price_with_tax</code> a <code>product.template</code> y <code>product.product</code>.</li>
+        <li>En la <strong>vista kanban</strong>: reemplaza el precio de venta por el precio con impuestos.</li>
+        <li>En la <strong>vista list</strong>: agrega una columna "Precio con Impuestos" junto al precio original.</li>
+        <li>Calcula el precio usando los impuestos de venta (<code>taxes_id</code>) configurados en el producto.</li>
+        <li>Si el producto no tiene impuestos configurados, muestra el precio base.</li>
+    </ul>
+
+    <h2>Dependencias</h2>
+    <ul>
+        <li>product</li>
+        <li>account</li>
+        <li>stock</li>
+    </ul>
+</body>
+</html>
